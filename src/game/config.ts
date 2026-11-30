@@ -33,5 +33,5 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
       debug: true,
     },
   },
-  scene: [BootScene, DemoScene, MazeScene, MenuScene, CompletionScene]
+  scene: [BootScene, DemoScene, MazeScene, MenuScene, CompletionScene],
 };
