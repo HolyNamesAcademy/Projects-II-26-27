@@ -180,6 +180,8 @@ export class MazeScene extends Phaser.Scene {
 
     if (this.go) { this.updateTimer(); }
 
+    if (!this.go) { this.scene.start('CompletionScene');}
+
   }
 
 
