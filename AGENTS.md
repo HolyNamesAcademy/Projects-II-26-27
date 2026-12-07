@@ -1,14 +1,15 @@
-# Projects II 2026–27
+# Projects II 2026-27
 
 Notes for AI coding tools (and humans) working in this repo.
 
 ## What this repo is
 
-**Class repository** for Projects II 2026–27 (copied from [PhaserSupabaseTemplate](https://github.com/HolyNamesAcademy/PhaserSupabaseTemplate)). Students work here. Pull shared template fixes from the upstream sibling remote when needed (see README → For Instructors). Production Supabase Actions variables still need to be set once that project exists.
+**Class repository** for Projects II 2026-27 (copied from [PhaserSupabaseTemplate](https://github.com/HolyNamesAcademy/PhaserSupabaseTemplate)). Students work here. Shared fixes land on the template first, then merge into this repo (see README → For Instructors). Class-only notes (access, this year’s URLs, production) stay here.
 
 ## Stack
 
-- Phaser 3 + TypeScript + Vite for the game
+- Phaser 4 + TypeScript + Vite for the game
+- Game config follows Phaser 4 setup: `Phaser.AUTO` (WebGL, Canvas only as fallback), size and parent live under `scale` (FIT + center), `roundPixels: true` for this static UI (v4 default is false)
 - Supabase for backend data
 - GitHub Pages for hosting
 
@@ -47,5 +48,5 @@ Node version is in `.nvmrc`.
 
 - Only use the public publishable key in the browser / `VITE_*` variables
 - Never add the secret key to client code
-- The included demo only checks that Supabase is connected — leave auth and game data for the class to build
+- The included demo only checks that Supabase is connected. Leave auth and game data for the class to build
 - Do not add React, Spring Boot, or Docker unless asked
