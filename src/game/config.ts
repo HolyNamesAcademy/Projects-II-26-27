@@ -18,7 +18,7 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
     autoRound: true,
   },
   render: {
-    antialias: true,
+    antialias: false,
     roundPixels: true,
   },
   scene: [BootScene, DemoScene, MapScene],
