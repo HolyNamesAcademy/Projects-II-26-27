@@ -101,7 +101,7 @@ export class BootScene extends Phaser.Scene {
     this.CreateGemAnimation('RedCoin');
     this.CreateGemAnimation('YellowCoin');
 
-    this.scene.start('MapScene');
+    this.scene.start('MazeScene');
   }
 
   CreateGemAnimation(Key: string): void {
