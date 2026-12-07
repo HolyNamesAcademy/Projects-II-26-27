@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { BootScene } from './scenes/BootScene';
 import { DemoScene } from './scenes/DemoScene';
+import { MapScene } from './scenes/MapScene';
 import { MazeScene } from './scenes/minigames/MazeScene';
 import { MenuScene } from './scenes/MenuScene';
 import { CompletionScene } from './scenes/CompletionScene';
@@ -24,8 +25,8 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
     height: GAME_HEIGHT,
   },
   render: {
-    roundPixels: true,
     antialias: false,
+    roundPixels: true,
   },
   physics: {
     default: 'arcade',
@@ -33,5 +34,5 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
       debug: true,
     },
   },
-  scene: [BootScene, DemoScene, MazeScene, MenuScene, CompletionScene],
+  scene: [BootScene, DemoScene, MapScene, MazeScene, MenuScene, CompletionScene],
 };
