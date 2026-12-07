@@ -3,6 +3,8 @@ import { generateMaze, Maze } from '../../../services/minigames/maze';
 
 // Simple screen that loads a row from Supabase to confirm setup works.
 export class MazeScene extends Phaser.Scene {
+  mazeSize!: number; //the size of maze to generate
+  level!: number //to pass on to the levelSelectionScene
   mazeData!: Maze; //the generated maze
   unitWidth!: number; //the width of one hedge
   height!: number; //the height of the area the maze generates in
@@ -18,20 +20,21 @@ export class MazeScene extends Phaser.Scene {
   border!: Phaser.GameObjects.Rectangle;
   go = false; //if the timer should be going or not
 
-  preload() {
-    //the hedges
-    this.load.image('hedge', 'public/assets/hedge.png');
-
-    //the sprite
-    this.load.spritesheet('mazeGuy', 'public/assets/mazeGuy.png', {
-      frameWidth: 120,
-      frameHeight: 120,
-    });
+//rearranged some stuff to make the maze size generated when the scene is called by passing data to this.scene.start
+  constructor() {
+    super({key: 'MazeScene'});
   }
 
-  constructor() {
-    super('MazeScene');
-    generateMaze()
+  init(data) {//aaah i don't know what's happening
+    console.log('Data:' + data.toScene);
+    this.mazeSize = data.toScene;
+
+    this.level = data.level;
+  }
+
+
+  preload() {
+    generateMaze(this.mazeSize)
       .then((maze: Maze) => {
         console.log('Maze generated: ', maze);
         this.mazeData = maze;
@@ -44,6 +47,15 @@ export class MazeScene extends Phaser.Scene {
       .catch((error) => {
         console.error('Error generating maze: ', error);
       });
+
+    //the hedges
+    this.load.image('hedge', 'public/assets/hedge.png');
+
+    //the sprite
+    this.load.spritesheet('mazeGuy', 'public/assets/mazeGuy.png', {
+      frameWidth: 120,
+      frameHeight: 120,
+    });
   }
 
   create(): void {
@@ -147,7 +159,6 @@ export class MazeScene extends Phaser.Scene {
   update(time: number, delta: number) {
     //setting velocity
     const move = (this.unitWidth * 600 * delta) / 1000;
-    console.log(move, delta, time); //delta changes
 
     //updating movement
     if (this.keys?.right.isDown) {
@@ -181,11 +192,9 @@ export class MazeScene extends Phaser.Scene {
 
     //controlling the timer
     this.physics.overlap(this.mazeGuy, this.start, () => {
-      console.log('start');
       this.go = true;
     });
     this.physics.overlap(this.mazeGuy, this.end, () => {
-      console.log('end');
       this.go = false;
     });
 
@@ -194,7 +203,7 @@ export class MazeScene extends Phaser.Scene {
     }
 
     if (!this.go) {
-      this.scene.start('CompletionScene');
+      this.scene.start('LevelSelectionScene', {level: this.level + 1});
     }
   }
 
@@ -279,7 +288,6 @@ export class MazeScene extends Phaser.Scene {
         ) {
           x = 0 - unitWidth + i * unitWidth;
           y = 0 - unitWidth + j * unitWidth;
-          console.log('exit' + x + ',' + y);
         } else if (i == 0 || i == unitsPerSide - 1) {
           //right and left
           x = 0 - unitWidth + i * unitWidth;

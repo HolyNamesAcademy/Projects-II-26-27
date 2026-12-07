@@ -7,8 +7,11 @@ export type Maze = {
 };
 
 // Reads all rows from the demo_messages table.
-export async function generateMaze(): Promise<Maze> {
-  const size = 20; //CHANGE SIZE HERE
+export async function generateMaze(mazeSize: number): Promise<Maze> { //aaaah i don't know what's happening
+  const size = mazeSize;
+  console.log('size' + mazeSize)
+
+  console.log(size);
 
   const data: Maze = {
     size: size,
